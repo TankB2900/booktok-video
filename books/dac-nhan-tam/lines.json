@@ -1,0 +1,28 @@
+{
+  "voice": "vi-VN-NamMinhNeural",
+  "pitch": "+0Hz",
+  "out": "public/dnt/vo",
+  "lines": [
+    [1, "Vì sao có người nói ít mà ai cũng nghe?", "Vì sao có người nói ít mà ai cũng nghe?"],
+    [1, "Bí quyết không nằm ở tài ăn nói bẩm sinh.", "Bí quyết không nằm ở tài ăn nói bẩm sinh"],
+    [2, "Mà là nghệ thuật thấu hiểu lòng người.", "Mà là nghệ thuật thấu hiểu lòng người"],
+    [2, "Đắc Nhân Tâm, của Đên Ca-nơ-ghi.", "Đắc Nhân Tâm — Dale Carnegie"],
+    [3, "Ra mắt tại Mỹ năm một nghìn chín trăm ba mươi sáu,", "Ra mắt tại Mỹ năm 1936"],
+    [3, "từ những bài giảng giao tiếp tại Niu Oóc.", "từ những bài giảng giao tiếp tại New York"],
+    [3, "Ban đầu sách chỉ in năm nghìn bản,", "Ban đầu sách chỉ in 5.000 bản"],
+    [3, "nhưng tái bản tới mười bảy lần ngay năm đầu tiên.", "nhưng tái bản tới 17 lần ngay năm đầu tiên"],
+    [4, "Gần chín mươi năm qua, hơn ba mươi triệu bản đã đến tay bạn đọc,", "Gần 90 năm qua, hơn 30 triệu bản đã đến tay bạn đọc"],
+    [4, "vì mọi nguyên tắc đều thực tế và dễ áp dụng.", "vì mọi nguyên tắc đều thực tế và dễ áp dụng"],
+    [5, "Sách chia thành bốn phần rõ ràng:", "Sách chia thành 4 phần rõ ràng"],
+    [5, "Cách ứng xử căn bản, không vội chỉ trích.", "Cách ứng xử căn bản, không vội chỉ trích"],
+    [5, "Sáu cách tạo thiện cảm từ nụ cười và lắng nghe.", "6 cách tạo thiện cảm từ nụ cười và lắng nghe"],
+    [5, "Mười hai cách thuyết phục mà không cần tranh cãi.", "12 cách thuyết phục mà không cần tranh cãi"],
+    [5, "Và cách góp ý khéo léo để giữ thể diện cho người đối diện.", "Và cách góp ý khéo léo để giữ thể diện"],
+    [6, "Đây là ấn bản mới của Phớt Niu,", "Đây là ấn bản mới của First News"],
+    [6, "bản dịch Nguyễn Văn Phước, Nhà xuất bản Tổng hợp Thành phố Hồ Chí Minh.", "Bản dịch Nguyễn Văn Phước · NXB Tổng hợp TP.HCM"],
+    [7, "Đắc Nhân Tâm không dạy bạn lấy lòng người khác,", "Đắc Nhân Tâm không dạy bạn lấy lòng người khác"],
+    [7, "mà giúp bạn lắng nghe sâu sắc hơn trong công việc và cuộc sống.", "mà giúp bạn lắng nghe sâu sắc hơn trong công việc và cuộc sống"],
+    [8, "Bấm giỏ hàng góc trái màn hình để nhận giá tốt,", "Bấm giỏ hàng góc trái màn hình để nhận giá tốt"],
+    [8, "và mang cuốn sách kinh điển này về tủ sách của bạn.", "và mang cuốn sách kinh điển này về tủ sách của bạn"]
+  ]
+}

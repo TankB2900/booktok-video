@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn làm video TikTok bán sách</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1f2328; --muted: #5d6470; --line: #e3ded3;
+    --accent: #165e6b; --accent-soft: #e3f0f1; --warn: #9a5b00; --warn-soft: #fff4e0;
+    --ok: #1d7a46; --code: #f2efe8; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --card: #1e2227; --ink: #e8e6e1; --muted: #a3a9b2; --line: #30353c;
+      --accent: #6fc3cf; --accent-soft: #1d3338; --warn: #f0b35a; --warn-soft: #33291a; --ok: #6fd39a; --code: #262a30; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+  nav { position: sticky; top: 24px; align-self: start; }
+  nav .brand { font-weight: 700; font-size: 15px; color: var(--accent); margin-bottom: 12px; letter-spacing: .02em; }
+  nav a { display: block; padding: 7px 12px; border-radius: 9px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { background: var(--accent-soft); color: var(--ink); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; padding-top: 16px; }
+    nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+    nav .brand { width: 100%; }
+    nav a { background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+  }
+  header h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 0 24px; max-width: 700px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px; }
+  h2 { font-size: 22px; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+  h2 .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 16px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 14px; }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); font-weight: 700; }
+  code { background: var(--code); border-radius: 6px; padding: 1px 6px; font: 14px/1.5 Consolas, "Cascadia Mono", Menlo, monospace; word-break: break-word; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font: 13px Consolas, Menlo, monospace; background: var(--code); }
+  b, strong { font-weight: 650; }
+
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  @media (max-width: 640px) { .types { grid-template-columns: 1fr; } }
+  .type { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .type .tag { display: inline-block; font: 600 13px Consolas, Menlo, monospace; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 7px; }
+  .type h3 { margin: 10px 0 6px; }
+  .type dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; }
+  .type dt { color: var(--muted); }
+  .type dd { margin: 0; }
+
+  .callout { border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
+  .callout.tip { background: var(--accent-soft); }
+  .callout.warn { background: var(--warn-soft); }
+  .callout b:first-child { color: var(--accent); }
+  .callout.warn b:first-child { color: var(--warn); }
+
+  .prompt { position: relative; margin: 12px 0; }
+  .prompt pre { margin: 0; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; padding-right: 110px;
+    white-space: pre-wrap; word-break: break-word; font: 14px/1.6 Consolas, "Cascadia Mono", Menlo, monospace; }
+  .copy { position: absolute; top: 10px; right: 10px; border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+    font: 600 14px "Segoe UI", system-ui, sans-serif; padding: 7px 14px; cursor: pointer; }
+  .copy:hover { filter: brightness(1.1); }
+  .copy.done { background: var(--ok); }
+
+  .builder { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 14px 0 4px; }
+  @media (max-width: 640px) { .builder { grid-template-columns: 1fr; } }
+  .builder label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .builder .full { grid-column: 1 / -1; }
+  .builder input, .builder select, .builder textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
+  .builder textarea { min-height: 64px; resize: vertical; }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg label { margin: 0; font-weight: 500; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; cursor: pointer; background: var(--bg); }
+  .seg input { display: none; }
+  .seg input:checked + span { color: var(--accent); font-weight: 650; }
+  .seg label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* mô phỏng bảng cài đặt Flow */
+  .flowmock { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 360px; background: #1b1c1f; border-radius: 14px; padding: 10px; margin: 12px 0; color: #e9e9e9; font-size: 14px; }
+  .flowmock div { border-radius: 9px; padding: 8px 10px; text-align: center; background: #2a2b2f; }
+  .flowmock .on { background: #f1f1f1; color: #111; font-weight: 650; }
+  .flowmock .either { background: #f1f1f1; color: #111; font-weight: 650; outline: 2px dashed #6fc3cf; outline-offset: -2px; }
+  .flowmock .wide { grid-column: 1 / -1; text-align: left; }
+  .flowmock .row4 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0; background: none; }
+  .flowmock .cost { grid-column: 1 / -1; background: none; color: #bbb; }
+  .flowmock .cost u { color: #fff; }
+  .legend { font-size: 14px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .steps-mini { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .steps-mini span { background: var(--accent-soft); border-radius: 20px; padding: 4px 12px; font-size: 14px; }
+  .steps-mini span.you { background: var(--warn-soft); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <div class="brand">📚 BookTok video</div>
+    <a href="#loai">Hai loại video</a>
+    <a href="#cai-dat">1. Cài đặt lần đầu</a>
+    <a href="#video-moi">2. Làm video mới</a>
+    <a href="#flow">3. Google Flow</a>
+    <a href="#dang">4. Đăng TikTok</a>
+    <a href="#don-dep">5. Dọn dẹp</a>
+    <a href="#loi">6. Gặp lỗi</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Hướng dẫn làm video TikTok bán sách</h1>
+      <p>Phần nghĩ và dựng video do AI (Antigravity) làm. Bạn chỉ cần gửi ảnh bìa, duyệt kịch bản và xem kết quả. Mọi thứ chạy trên máy bạn và miễn phí.</p>
+    </header>
+
+    <section id="loai">
+      <h2>Hai loại video</h2>
+      <div class="types">
+        <div class="type">
+          <span class="tag">Animation</span>
+          <h3>Hoạt hình</h3>
+          <dl>
+            <dt>Gồm</dt><dd>Bìa sách 3D, chữ, hiệu ứng, giọng đọc, nhạc</dd>
+            <dt>Bạn làm</dt><dd>Gửi ảnh bìa, duyệt kịch bản</dd>
+            <dt>Mỗi ngày</dt><dd>Bao nhiêu video cũng được</dd>
+            <dt>Mẫu</dt><dd><code>out\can-duyen-tien-dinh-tiktok.mp4</code></dd>
+          </dl>
+        </div>
+        <div class="type">
+          <span class="tag">Animation + AI People</span>
+          <h3>Hoạt hình + người AI</h3>
+          <dl>
+            <dt>Gồm</dt><dd>Như Animation, thêm vài cảnh <b>người thật do AI tạo</b></dd>
+            <dt>Bạn làm</dt><dd>Như Animation, <b>thêm 15–20 phút</b> trên Google Flow</dd>
+            <dt>Mỗi ngày</dt><dd>Khoảng <b>1 video</b> (giới hạn Flow miễn phí)</dd>
+            <dt>Mẫu</dt><dd><code>out\doi-gio-hu-tiktok.mp4</code></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="cai-dat">
+      <h2><span class="num">1</span>Cài đặt lần đầu</h2>
+      <p class="lead">Chỉ làm một lần trên mỗi máy.</p>
+      <ol>
+        <li>Cài <b>Antigravity</b> của Google và đăng nhập bằng tài khoản Google.</li>
+        <li>Giải nén file zip <code>booktok-video</code> vào chỗ có đường dẫn ngắn, không dấu, ví dụ <code>C:\booktok-video</code>.</li>
+        <li>Trong Antigravity chọn <b>Open Folder</b> và mở thư mục đó.</li>
+        <li>Chọn hệ điều hành, bấm <b>Sao chép</b>, rồi dán vào khung chat của Antigravity và gửi:
+          <div class="seg" style="margin:10px 0 0">
+            <label><input type="radio" name="os" value="Windows" checked><span>Windows</span></label>
+            <label><input type="radio" name="os" value="macOS"><span>macOS</span></label>
+          </div>
+          <div class="prompt"><pre id="setup-prompt"></pre><button class="copy" data-target="setup-prompt">Sao chép</button></div>
+        </li>
+        <li>Antigravity xin phép chạy lệnh thì bấm đồng ý. Cửa sổ quyền quản trị (UAC) hoặc mật khẩu máy tính thì <b>bạn tự bấm hoặc tự nhập</b>. AI không được biết mật khẩu của bạn.</li>
+        <li>Nếu AI báo vừa cài xong mà "không tìm thấy lệnh", hãy <b>đóng hẳn Antigravity rồi mở lại</b>, sau đó nhắn <code>kiểm tra lại cài đặt</code>.</li>
+      </ol>
+      <div class="callout tip"><b>Lưu ý:</b> lần render đầu tiên, máy sẽ tự tải thêm khoảng 140 MB.</div>
+    </section>
+
+    <section id="video-moi">
+      <h2><span class="num">2</span>Làm một video mới</h2>
+      <div class="steps-mini">
+        <span class="you">Bạn: gửi ảnh bìa + prompt</span><span>AI: kịch bản</span><span class="you">Bạn: duyệt</span>
+        <span class="you">(AI People: tạo đoạn trên Flow)</span><span>AI: dựng video</span><span class="you">Bạn: xem, nghe, góp ý</span>
+      </div>
+      <ol>
+        <li>Trong Antigravity, mở <b>cuộc trò chuyện mới</b>. Mỗi cuốn sách một cuộc trò chuyện để AI không bị rối và đỡ tốn lượt dùng.</li>
+        <li><b>Kéo ảnh bìa sách</b> vào khung chat. Ảnh càng nét càng tốt.</li>
+        <li>Điền vào ô bên dưới, bấm <b>Sao chép</b>, dán vào khung chat rồi gửi. Mục nào chưa biết thì cứ để "AI hỏi lại", AI sẽ gợi ý cho bạn.</li>
+      </ol>
+
+      <div class="builder">
+        <div class="full">
+          <label for="b-book">Tên sách, tác giả</label>
+          <input id="b-book" placeholder="Ví dụ: Nhà Giả Kim, Paulo Coelho">
+        </div>
+        <div class="full">
+          <label>Loại video</label>
+          <div class="seg">
+            <label><input type="radio" name="b-type" value="Animation" checked><span>Animation (hoạt hình)</span></label>
+            <label><input type="radio" name="b-type" value="Animation + AI People"><span>Animation + AI People (có người AI)</span></label>
+          </div>
+        </div>
+        <div>
+          <label for="b-dur">Thời lượng</label>
+          <select id="b-dur">
+            <option value="">AI hỏi lại</option>
+            <option>15s</option><option>30s</option><option>45s</option><option>60s</option>
+          </select>
+        </div>
+        <div>
+          <label for="b-voice">Giọng đọc</label>
+          <select id="b-voice">
+            <option value="">AI hỏi lại</option>
+            <option value="Hoài My">Hoài My (nữ)</option>
+            <option value="Nam Minh">Nam Minh (nam, trầm)</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="b-notes">Ghi chú (không bắt buộc, viết tiếng Việt được)</label>
+          <textarea id="b-notes" placeholder="Ví dụ: nhân vật là người Việt, bối cảnh làng quê miền Trung những năm 1970"></textarea>
+        </div>
+      </div>
+      <div class="prompt"><pre id="video-prompt"></pre><button class="copy" data-target="video-prompt">Sao chép</button></div>
+
+      <ol start="4">
+        <li>AI tìm thông tin sách rồi gửi <b>kịch bản</b> cho bạn duyệt. Muốn sửa thì cứ nói, ví dụ "bỏ câu số 3", "ngắn lại còn 30 giây".</li>
+        <li><b>Chỉ với Animation + AI People:</b> AI gửi thêm danh sách đoạn cần tạo trong file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code>. Làm theo <a href="#flow">mục 3</a>, xong thì nhắn AI:
+          <div class="prompt"><pre id="done-clips">Đã tải xong các đoạn vào thư mục clips.</pre><button class="copy" data-target="done-clips">Sao chép</button></div>
+        </li>
+        <li>AI dựng video trong khoảng 5–15 phút. Thành phẩm nằm trong thư mục <code>out\</code>, tên dạng <code>&lt;tên-sách&gt;-tiktok.mp4</code>.</li>
+        <li><b>Xem và nghe thật kỹ</b>, vì AI không nghe được âm thanh. Kiểm tra cách đọc tên riêng, tiếng nước ngoài, nhạc. Chỗ nào chưa ưng thì nói để AI sửa.</li>
+      </ol>
+    </section>
+
+    <section id="flow">
+      <h2><span class="num">3</span>Tạo đoạn người AI trên Google Flow</h2>
+      <p class="lead">Chỉ dùng cho <b>Animation + AI People</b>. Mỗi đoạn dài 8 giây. Mỗi ngày có <b>50 credit = 5 đoạn</b>.</p>
+
+      <h3>Trước khi bắt đầu</h3>
+      <p>Mở file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code> mà AI đã viết. Mỗi đoạn (A, B, C…) có 3 thông tin: <b>chế độ</b> (Khung hình hoặc Thành phần), <b>ảnh cần tải lên</b> (nằm trong thư mục <code>flow-images</code>, có đoạn không cần ảnh) và <b>prompt</b> tiếng Anh.</p>
+
+      <h3>Lần đầu vào Flow</h3>
+      <ol>
+        <li>Vào <b>flow.google.com</b>, đăng nhập Google, bấm <b>Dự án mới</b>.</li>
+        <li><b>Tắt Flow Agent:</b> bấm vào <b>công tắc có ngôi sao ✦</b> ở góc phải ô nhập. Di chuột vào sẽ thấy chữ "Tắt Tác nhân Flow". Tắt xong, ô nhập hiện chữ "Bạn muốn tạo những gì?" và bên cạnh có ô cài đặt dạng <code>Video · 720p · 8 giây · x1</code>.</li>
+      </ol>
+      <div class="callout warn"><b>Vì sao phải tắt Agent?</b> Agent có thể tự chọn mô hình đắt hơn, tạo nhiều bản, hoặc viết lại prompt, nên 50 credit hết rất nhanh. Ô prompt thường thì bạn tự chọn và thấy trước số credit.</div>
+
+      <h3>Với mỗi đoạn A, B, C…</h3>
+      <ol>
+        <li><b>Bấm ô cài đặt</b> cạnh ô nhập và chọn đúng như hình:
+          <div class="flowmock" aria-label="Cài đặt cần chọn">
+            <div>Hình ảnh</div><div class="on">Video</div>
+            <div class="either">Khung hình</div><div class="either">Thành phần</div>
+            <div>16:9</div><div class="on">9:16</div>
+            <div class="wide on">Veo 3.1 - Lite ▾</div>
+            <div class="row4"><div class="on">x1</div><div>x2</div><div>x3</div><div>x4</div></div>
+            <div class="cost">Quá trình tạo sẽ tốn <u>10 tín dụng</u></div>
+          </div>
+          <div class="legend">Ô viền đứt: chọn <b>Khung hình</b> hoặc <b>Thành phần</b> theo file hướng dẫn của từng đoạn. Phải thấy <b>10 tín dụng</b>. Nếu hiện số khác thì xem lại cài đặt.</div>
+        </li>
+        <li><b>Tải ảnh lên</b>, nếu đoạn đó cần ảnh:
+          <ul>
+            <li>Chế độ <b>Khung hình</b>: bấm ô <b>Bắt đầu</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh.</li>
+            <li>Chế độ <b>Thành phần</b>: bấm dấu <b>+</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh.</li>
+            <li>Lần đầu tải ảnh có hộp thoại <b>"Quyền sử dụng hình ảnh này"</b>. Bạn đọc rồi tự quyết định có bấm đồng ý hay không.</li>
+          </ul>
+        </li>
+        <li><b>Dán prompt</b> tiếng Anh của đoạn đó, rồi bấm mũi tên <b>→</b> để tạo. Chờ khoảng 1–2 phút. Có thể thử gửi luôn đoạn tiếp theo mà không cần chờ.</li>
+        <li><b>Tải về:</b> quay ra trang dự án (lưới các video), <b>chuột phải vào ô video</b>, chọn <b>Tải xuống</b>, chọn <b>720p (Kích thước gốc)</b>.
+          <div class="callout tip"><b>Mẹo:</b> đừng tải từ trang xem chi tiết, vì ở đó hay bị lỗi "Không tăng được độ phân giải".</div>
+        </li>
+        <li><b>Đổi tên và chuyển file</b> (Windows):
+          <ol>
+            <li>Mở <b>File Explorer</b>, vào thư mục <b>Downloads</b>. File vừa tải có tên dài, đuôi <code>.mp4</code>.</li>
+            <li>Bấm chọn file, nhấn <kbd>F2</kbd>, gõ đúng chữ cái của đoạn (<code>A</code>, <code>B</code>…), rồi nhấn <kbd>Enter</kbd>. Nếu Windows hiện cả đuôi file thì giữ nguyên <code>.mp4</code>.</li>
+            <li>Nhấn <kbd>Ctrl</kbd>+<kbd>X</kbd>, mở thư mục <code>C:\booktok-video\books\&lt;tên-sách&gt;\clips\</code> (AI đã tạo sẵn), rồi nhấn <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <h3>Câu hỏi hay gặp</h3>
+      <table>
+        <tr><th style="width:38%">Câu hỏi</th><th>Trả lời</th></tr>
+        <tr><td>x1, x2… khác nhau thế nào?</td><td>x2 tạo <b>2 phiên bản của cùng một cảnh</b> để chọn bản đẹp hơn, tốn gấp đôi (20 credit). Nó không tạo 2 cảnh khác nhau. <b>Nên luôn để x1.</b></td></tr>
+        <tr><td>Sao không tạo hết các cảnh một lần?</td><td>Mỗi lần bấm tạo chỉ ra <b>1 đoạn 8 giây</b> từ 1 prompt. 5 cảnh là 5 lần bấm.</td></tr>
+        <tr><td>Khi nào nên tạo?</td><td><b>Tránh 21h–24h</b> (giờ cao điểm), tài khoản miễn phí hay bị từ chối.</td></tr>
+        <tr><td>Credit còn thừa thì sao?</td><td>Làm mới mỗi ngày và <b>không cộng dồn</b>. Đoạn nào xấu (mặt méo, tay lạ) thì báo AI, hôm sau tạo lại.</td></tr>
+        <tr><td>Tạo bị lỗi?</td><td>Flow tự hoàn credit sau vài phút. Nếu báo "không đủ tín dụng" ngay sau lỗi, chờ một lát rồi thử lại.</td></tr>
+        <tr><td>Muốn nhân vật người Việt, châu Á, da đen…?</td><td>Ghi vào mục <b>Ghi chú</b> ở bước 2. AI sẽ đưa mô tả đó vào prompt cho Flow.</td></tr>
+        <tr><td>Chữ "Veo" nhỏ ở góc video?</td><td>Đó là dấu của Google. <b>Giữ nguyên, không xoá.</b></td></tr>
+      </table>
+    </section>
+
+    <section id="dang">
+      <h2><span class="num">4</span>Đăng lên TikTok</h2>
+      <ul>
+        <li><b>Nhạc:</b> video đã có nhạc nền tự tạo, không vướng bản quyền. Nếu muốn đổi nhạc, chỉ chọn trong <b>Thư viện nhạc thương mại</b> của TikTok. Nhạc thịnh hành dễ làm tài khoản bán hàng bị tắt tiếng.</li>
+        <li><b>Video Animation + AI People:</b> bật nhãn <b>"Nội dung do AI tạo"</b> khi đăng.</li>
+        <li>Gắn sản phẩm vào <b>giỏ hàng</b>, vì cuối video có mũi tên chỉ vào góc trái.</li>
+        <li>Video không ghi giá và không nhắc tên nhà sách nào, nên dùng lại được lâu dài kể cả khi giá thay đổi.</li>
+      </ul>
+    </section>
+
+    <section id="don-dep">
+      <h2><span class="num">5</span>Dọn dẹp cho nhẹ máy</h2>
+      <p class="lead">Mỗi video chiếm khoảng 30–140 MB. Sau mỗi video hoàn chỉnh, AI tự báo dung lượng và gợi ý dọn. Bạn cũng có thể nhắn:</p>
+      <div class="prompt"><pre id="cleanup">Kiểm tra dung lượng repo và gợi ý dọn dẹp.</pre><button class="copy" data-target="cleanup">Sao chép</button></div>
+      <ul>
+        <li><b>Luôn xoá được:</b> bản video trung gian, ảnh kiểm tra, file thử.</li>
+        <li><b>Sách đã đăng xong:</b> AI chuyển video thành phẩm ra thư mục bạn chọn (ví dụ thư mục Videos), rồi xoá âm thanh, hình, đoạn AI của cuốn đó. Kịch bản được giữ lại làm hồ sơ.</li>
+        <li>AI luôn liệt kê những gì sẽ xoá và <b>chờ bạn đồng ý</b>. Hai cuốn mẫu (Căn Duyên Tiền Định, Đồi Gió Hú) không bao giờ bị xoá vì AI cần chúng để làm video mới.</li>
+      </ul>
+    </section>
+
+    <section id="loi">
+      <h2><span class="num">6</span>Gặp lỗi thì sao?</h2>
+      <table>
+        <tr><th style="width:38%">Hiện tượng</th><th>Cách xử lý</th></tr>
+        <tr><td>AI báo lỗi tạo giọng đọc (edge-tts)</td><td>Dịch vụ giọng đọc của Microsoft thỉnh thoảng bị ngắt. Chờ 1–2 phút rồi nhắn <code>chạy lại phần giọng đọc</code>.</td></tr>
+        <tr><td>Video dài hoặc ngắn hơn ý muốn</td><td>Nhắn <code>chỉnh video còn khoảng 30 giây</code>.</td></tr>
+        <tr><td>Đọc sai tên riêng</td><td>Chỉ rõ chữ bị đọc sai và cách đọc đúng, AI sẽ sửa phiên âm.</td></tr>
+        <tr><td>Có tiếng rè, tiếng xì</td><td>Bảo AI bỏ âm thanh đó. Quy tắc trong dự án đã cấm tiếng nhiễu nền.</td></tr>
+        <tr><td>Antigravity hết lượt dùng trong ngày</td><td>Chờ hôm sau làm tiếp. Mọi thứ đã làm vẫn được lưu trong thư mục.</td></tr>
+        <tr><td>Bị kẹt ở bước nào đó</td><td>Chụp màn hình gửi cho Antigravity và hỏi nên làm gì tiếp.</td></tr>
+      </table>
+    </section>
+    <footer>Mở file này bằng Chrome hoặc Edge. Nút "Sao chép" sẽ chép sẵn chữ để bạn dán vào khung chat.</footer>
+  </main>
+</div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+
+  function setupPrompt() {
+    const os = document.querySelector('input[name="os"]:checked').value;
+    $('#setup-prompt').textContent =
+`My computer runs ${os}. Read AGENTS.md, then install everything this project needs that is missing (Node.js LTS, ffmpeg, Python 3, edge-tts) and run npm install. Then test the setup: generate one test voice line with edge-tts and render a 3-second test clip (frames 0-89 of the DoiGioHu composition, e.g. npx remotion render src/index.ts DoiGioHu out/test.mp4 --frames=0-89). Tell me in Vietnamese what you installed and whether the test worked.`;
+  }
+
+  function videoPrompt() {
+    const book = $('#b-book').value.trim() || '<tên sách, tác giả>';
+    const type = document.querySelector('input[name="b-type"]:checked').value;
+    const notes = $('#b-notes').value.trim().replace(/\s*\n\s*/g, ' ');
+    $('#video-prompt').textContent =
+`Read AGENTS.md in this repo and follow it exactly.
+
+Book: ${book}
+Video type: ${type}
+Duration: ${$('#b-dur').value}
+Voice: ${$('#b-voice').value}
+Notes: ${notes}
+
+The cover image is attached. Reply in Vietnamese.`;
+  }
+
+  document.querySelectorAll('input[name="os"]').forEach((el) => el.addEventListener('change', setupPrompt));
+  ['#b-book', '#b-dur', '#b-voice', '#b-notes'].forEach((s) => $(s).addEventListener('input', videoPrompt));
+  document.querySelectorAll('input[name="b-type"]').forEach((el) => el.addEventListener('change', videoPrompt));
+  setupPrompt();
+  videoPrompt();
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    }
+  }
+  document.querySelectorAll('.copy').forEach((btn) => btn.addEventListener('click', async () => {
+    const ok = await copyText(document.getElementById(btn.dataset.target).textContent);
+    btn.textContent = ok ? 'Đã chép ✓' : 'Hãy bôi đen để chép';
+    btn.classList.toggle('done', ok);
+    setTimeout(() => { btn.textContent = 'Sao chép'; btn.classList.remove('done'); }, 1800);
+  }));
+</script>
+</body>
+</html>

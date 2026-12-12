@@ -1,0 +1,104 @@
+[
+ {
+  "scene": 1,
+  "file": "vo/tts-60d4d9237a.wav",
+  "sub": "Victor Hugo từng thấy một chữ Hy Lạp",
+  "duration": 2.161
+ },
+ {
+  "scene": 1,
+  "file": "vo/tts-114b7fd82b.wav",
+  "sub": "khắc trên vách tháp Nhà thờ Đức Bà Paris",
+  "duration": 2.163
+ },
+ {
+  "scene": 2,
+  "file": "vo/tts-1cb9758eff.wav",
+  "sub": "ANANKÊ",
+  "duration": 0.601
+ },
+ {
+  "scene": 2,
+  "file": "vo/tts-fd01bfc168.wav",
+  "sub": "Nghĩa là: định mệnh",
+  "duration": 1.363
+ },
+ {
+  "scene": 3,
+  "file": "vo/tts-46eada620f.wav",
+  "sub": "Từ một chữ ấy, ông viết nên câu chuyện",
+  "duration": 2.343
+ },
+ {
+  "scene": 3,
+  "file": "vo/tts-4b1c5db6c5.wav",
+  "sub": "về ba người đàn ông cùng yêu một cô gái",
+  "duration": 2.164
+ },
+ {
+  "scene": 4,
+  "file": "vo/tts-16da534d8a.wav",
+  "sub": "Một người yêu bằng cả trái tim",
+  "duration": 1.64
+ },
+ {
+  "scene": 4,
+  "file": "vo/tts-b93929b340.wav",
+  "sub": "Một người yêu đến hoá điên",
+  "duration": 1.434
+ },
+ {
+  "scene": 4,
+  "file": "vo/tts-05e0df2e04.wav",
+  "sub": "Và một người… chỉ yêu cho vui",
+  "duration": 2.024
+ },
+ {
+  "scene": 4,
+  "file": "vo/tts-f875f3db85.wav",
+  "sub": "Còn nàng… lại trao trái tim cho người sai",
+  "duration": 2.294
+ },
+ {
+  "scene": 5,
+  "file": "vo/tts-ef00b69190.wav",
+  "sub": "Năm 2019, khi nhà thờ bốc cháy",
+  "duration": 2.909
+ },
+ {
+  "scene": 5,
+  "file": "vo/tts-2de79ca1b4.wav",
+  "sub": "cuốn tiểu thuyết gần 200 tuổi này",
+  "duration": 1.723
+ },
+ {
+  "scene": 5,
+  "file": "vo/tts-e37d0c65c3.wav",
+  "sub": "lập tức đứng đầu bảng bán chạy tại Pháp",
+  "duration": 2.033
+ },
+ {
+  "scene": 6,
+  "file": "vo/tts-61fad399d1.wav",
+  "sub": "Bản bìa cứng gần 700 trang",
+  "duration": 1.649
+ },
+ {
+  "scene": 6,
+  "file": "vo/tts-a462f6f73e.wav",
+  "sub": "dịch giả Nguyễn Hoài Giang",
+  "duration": 1.369
+ },
+ {
+  "scene": 7,
+  "file": "vo/tts-243297705a.wav",
+  "sub": "Bấm giỏ hàng góc trái màn hình để nhận giá tốt",
+  "duration": 2.365
+ },
+ {
+  "scene": 7,
+  "file": "vo/tts-10277e793e.wav",
+  "sub": "và tự tìm xem định mệnh đã chọn ai",
+  "duration": 2.029
+ }
+]

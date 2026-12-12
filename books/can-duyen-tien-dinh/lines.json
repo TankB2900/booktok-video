@@ -1,0 +1,27 @@
+{
+  "voice": "vi-VN-HoaiMyNeural",
+  "pitch": "+0Hz",
+  "out": "public/cdtd/vo",
+  "lines": [
+    [1, "Ngày xưa, trước khi cưới,", "Ngày xưa, trước khi cưới"],
+    [1, "ông bà ta luôn làm một việc.", "ông bà ta luôn làm một việc…"],
+    [2, "So tuổi.", "SO TUỔI"],
+    [3, "Vì người xưa tin rằng,", "Vì người xưa tin rằng"],
+    [3, "duyên vợ chồng đã được định sẵn từ trước.", "duyên vợ chồng đã được định sẵn từ trước"],
+    [4, "Căn Duyên Tiền Định của cụ Dương Công Hầu", "Căn Duyên Tiền Định của cụ Dương Công Hầu"],
+    [4, "là cuốn sách xem tuổi vợ chồng,", "là cuốn sách xem tuổi vợ chồng"],
+    [4, "được in đi in lại suốt hơn nửa thế kỷ.", "được in đi in lại suốt hơn nửa thế kỷ"],
+    [5, "Ở với nhau, giàu hay nghèo?", "Ở với nhau, giàu hay nghèo?"],
+    [5, "Hào con, hào của ra sao?", "Hào con, hào của ra sao?"],
+    [5, "Xung khắc, hay hoà hợp?", "Xung khắc, hay hoà hợp?"],
+    [5, "Và có đặng hạnh phúc không?", "Và có đặng hạnh phúc không?"],
+    [6, "Sách giải rõ từng cặp tuổi một,", "Sách giải rõ từng cặp tuổi một"],
+    [6, "chỉ cần biết tuổi của hai người.", "chỉ cần biết tuổi của hai người"],
+    [7, "Bốn trăm bốn mươi bốn trang, khổ lớn,", "444 trang, khổ lớn"],
+    [7, "Nhà xuất bản Tri Thức.", "Nhà xuất bản Tri Thức"],
+    [8, "Tin hay không là tuỳ bạn.", "Tin hay không là tuỳ bạn"],
+    [8, "Nhưng đọc rồi, bạn sẽ hiểu vì sao ông bà ta tin.", "Nhưng đọc rồi, bạn sẽ hiểu vì sao ông bà ta tin"],
+    [9, "Bấm giỏ hàng góc trái màn hình để nhận giá tốt,", "Bấm giỏ hàng góc trái màn hình để nhận giá tốt"],
+    [9, "và xem thử hai bạn có phải là duyên tiền định.", "và xem thử hai bạn có phải là duyên tiền định"]
+  ]
+}

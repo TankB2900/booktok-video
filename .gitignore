@@ -1,0 +1,13 @@
+# thư viện cài bằng npm install
+node_modules/
+
+# video thành phẩm, ảnh kiểm tra (render lại được, và nặng)
+out/
+
+# thư mục thử nghiệm
+flow-test/
+
+# rác hệ điều hành / log
+.DS_Store
+Thumbs.db
+*.log

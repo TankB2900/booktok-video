@@ -1,0 +1,25 @@
+{
+  "voice": "vi-VN-HoaiMyNeural",
+  "pitch": "+0Hz",
+  "out": "public/dgh/vo",
+  "lines": [
+    [1, "Năm 1848, một tạp chí ở Mỹ khuyên độc giả,", "Năm 1848, một tạp chí ở Mỹ khuyên độc giả:"],
+    [1, "hãy đốt cuốn sách này.", "hãy đốt cuốn sách này"],
+    [2, "Gần một trăm tám mươi năm sau,", "Gần 180 năm sau,"],
+    [2, "nó vẫn là một trong những chuyện tình ám ảnh nhất mọi thời đại.", "nó vẫn là một trong những chuyện tình ám ảnh nhất mọi thời đại"],
+    [2, "Đồi Gió Hú, cuốn tiểu thuyết duy nhất của Emily Brông-tê.", "Đồi Gió Hú — cuốn tiểu thuyết duy nhất của Emily Brontë"],
+    [3, "Câu chuyện mở ra trong một đêm bão tuyết,", "Câu chuyện mở ra trong một đêm bão tuyết"],
+    [3, "có tiếng gõ trên khung cửa sổ,", "có tiếng gõ trên khung cửa sổ…"],
+    [3, "và một giọng nói thì thầm: cho em vào.", "và một giọng nói thì thầm: “Cho em vào.”"],
+    [4, "Ca-tơ-rin và Hít-clíp lớn lên bên nhau trên những ngọn đồi lộng gió.", "Catherine và Heathcliff lớn lên bên nhau trên những ngọn đồi lộng gió"],
+    [4, "Nàng nói: linh hồn anh ấy và tôi được làm từ cùng một thứ.", "“Linh hồn anh ấy và tôi được làm từ cùng một thứ.”"],
+    [5, "Vậy mà nàng lại lấy một người khác.", "Vậy mà nàng lại lấy một người khác"],
+    [5, "Và tình yêu ấy hoá thành cuộc báo thù kéo dài hai thế hệ.", "Và tình yêu ấy hoá thành cuộc báo thù kéo dài hai thế hệ"],
+    [6, "Đầu năm 2026, phim chuyển thể mới đứng đầu phòng vé Bắc Mỹ,", "Đầu năm 2026, phim chuyển thể mới đứng đầu phòng vé Bắc Mỹ"],
+    [6, "và doanh số sách tăng vọt.", "và doanh số sách tăng vọt"],
+    [7, "Bản bìa cứng gần năm trăm trang,", "Bản bìa cứng gần 500 trang"],
+    [7, "dịch giả Mạnh Chương, Nhà xuất bản Văn Học.", "dịch giả Mạnh Chương · NXB Văn Học"],
+    [8, "Bấm giỏ hàng góc trái màn hình để nhận giá tốt,", "Bấm giỏ hàng góc trái màn hình để nhận giá tốt"],
+    [8, "và tự tìm hiểu vì sao người ta từng muốn đốt nó.", "và tự tìm hiểu vì sao người ta từng muốn đốt nó"]
+  ]
+}

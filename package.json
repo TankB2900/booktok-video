@@ -1,0 +1,22 @@
+{
+  "name": "booktok-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts NotreDame out/notre-dame-40s.mp4 --codec=h264 --crf=18",
+    "final": "npm run render && ffmpeg -y -v error -i out/notre-dame-40s.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/notre-dame-40s-tiktok.mp4",
+    "render:cdtd": "remotion render src/index.ts CanDuyenTienDinh out/can-duyen-tien-dinh.mp4 --codec=h264 --crf=18",
+    "final:cdtd": "npm run render:cdtd && ffmpeg -y -v error -i out/can-duyen-tien-dinh.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/can-duyen-tien-dinh-tiktok.mp4",
+    "render:dnt": "remotion render src/index.ts DacNhanTam out/dac-nhan-tam.mp4 --codec=h264 --crf=18",
+    "final:dnt": "npm run render:dnt && ffmpeg -y -v error -i out/dac-nhan-tam.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/dac-nhan-tam-tiktok.mp4",
+    "render:dgh": "remotion render src/index.ts DoiGioHu out/doi-gio-hu.mp4 --codec=h264 --crf=18",
+    "final:dgh": "npm run render:dgh && ffmpeg -y -v error -i out/doi-gio-hu.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/doi-gio-hu-tiktok.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  }
+}
