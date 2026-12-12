@@ -180,7 +180,7 @@
       </div>
       <ol>
         <li>Trong Antigravity, mở <b>cuộc trò chuyện mới</b>. Mỗi cuốn sách một cuộc trò chuyện để AI không bị rối và đỡ tốn lượt dùng.</li>
-        <li><b>Kéo ảnh bìa sách</b> vào khung chat. Ảnh càng nét càng tốt.</li>
+        <li><b>Kéo ảnh bìa sách</b> vào khung chat, hoặc dán thẳng bằng <kbd class="os-win">Ctrl</kbd><kbd class="os-mac">⌘</kbd>+<kbd>V</kbd>. Ảnh càng nét càng tốt. Không cần chép ảnh vào thư mục dự án, AI tự lưu.</li>
         <li>Điền vào ô bên dưới, bấm <b>Sao chép</b>, dán vào khung chat rồi gửi. Mục nào chưa biết thì cứ để "AI hỏi lại", AI sẽ gợi ý cho bạn.</li>
       </ol>
 
@@ -220,8 +220,9 @@
 
       <ol start="4">
         <li>AI tìm thông tin sách rồi gửi <b>kịch bản</b> cho bạn duyệt. Muốn sửa thì cứ nói, ví dụ "bỏ câu số 3", "ngắn lại còn 30 giây".</li>
-        <li><b>Chỉ với Animation + AI People:</b> AI gửi thêm danh sách đoạn cần tạo trong file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code>. Làm theo <a href="#flow">mục 3</a>, xong thì nhắn AI:
-          <div class="prompt"><pre id="done-clips">Đã tải xong các đoạn vào thư mục clips.</pre><button class="copy" data-target="done-clips">Sao chép</button></div>
+        <li><b>Chỉ với Animation + AI People:</b> AI gửi danh sách các đoạn cần tạo <b>ngay trong khung chat</b> (và lưu vào file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code>) và chép sẵn ảnh cần tải lên vào thư mục <b>Downloads</b>. Làm theo <a href="#flow">mục 3</a>. Tải xong thì <b>cứ để nguyên trong Downloads</b>, không cần đổi tên hay chuyển đi đâu, rồi nhắn AI:
+          <div class="prompt"><pre id="done-clips">Đã tải xong các đoạn Flow, vẫn để trong Downloads.</pre><button class="copy" data-target="done-clips">Sao chép</button></div>
+          AI sẽ tự tìm, nhận ra đoạn nào là A, B, C… và hỏi bạn xác nhận trước khi dùng.
         </li>
         <li>AI dựng video trong khoảng 5–15 phút. Thành phẩm nằm trong thư mục <code>out\</code>, tên dạng <code>&lt;tên-sách&gt;-tiktok.mp4</code>.</li>
         <li><b>Xem và nghe thật kỹ</b>, vì AI không nghe được âm thanh. Kiểm tra cách đọc tên riêng, tiếng nước ngoài, nhạc. Chỗ nào chưa ưng thì nói để AI sửa.</li>
@@ -233,7 +234,7 @@
       <p class="lead">Chỉ dùng cho <b>Animation + AI People</b>. Mỗi đoạn dài 8 giây. Mỗi ngày có <b>50 credit = 5 đoạn</b>.</p>
 
       <h3>Trước khi bắt đầu</h3>
-      <p>Mở file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code> mà AI đã viết. Mỗi đoạn (A, B, C…) có 3 thông tin: <b>chế độ</b> (Khung hình hoặc Thành phần), <b>ảnh cần tải lên</b> (nằm trong thư mục <code>flow-images</code>, có đoạn không cần ảnh) và <b>prompt</b> tiếng Anh.</p>
+      <p>Xem danh sách các đoạn AI vừa gửi trong khung chat Antigravity, hoặc mở file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code> ở cột thư mục bên trái của Antigravity (hai chỗ cùng nội dung). Mỗi đoạn (A, B, C…) có 3 thông tin: <b>chế độ</b> (Khung hình hoặc Thành phần), <b>ảnh cần tải lên</b> (AI đã chép sẵn vào thư mục <b>Downloads</b>, tên dạng <code>&lt;tên-sách&gt;-A.png</code>; có đoạn không cần ảnh) và <b>prompt</b> tiếng Anh.</p>
 
       <h3>Lần đầu vào Flow</h3>
       <ol>
@@ -257,8 +258,8 @@
         </li>
         <li><b>Tải ảnh lên</b>, nếu đoạn đó cần ảnh:
           <ul>
-            <li>Chế độ <b>Khung hình</b>: bấm ô <b>Bắt đầu</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh.</li>
-            <li>Chế độ <b>Thành phần</b>: bấm dấu <b>+</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh.</li>
+            <li>Chế độ <b>Khung hình</b>: bấm ô <b>Bắt đầu</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh trong <b>Downloads</b>.</li>
+            <li>Chế độ <b>Thành phần</b>: bấm dấu <b>+</b>, chọn <b>Tải nội dung lên</b>, rồi chọn ảnh trong <b>Downloads</b>.</li>
             <li>Lần đầu tải ảnh có hộp thoại <b>"Quyền sử dụng hình ảnh này"</b>. Bạn đọc rồi tự quyết định có bấm đồng ý hay không.</li>
           </ul>
         </li>
@@ -266,17 +267,8 @@
         <li><b>Tải về:</b> quay ra trang dự án (lưới các video), <b>chuột phải vào ô video</b>, chọn <b>Tải xuống</b>, chọn <b>720p (Kích thước gốc)</b>.
           <div class="callout tip"><b>Mẹo:</b> đừng tải từ trang xem chi tiết, vì ở đó hay bị lỗi "Không tăng được độ phân giải".</div>
         </li>
-        <li><b>Đổi tên và chuyển file:</b>
-          <ol class="os-win">
-            <li>Mở <b>File Explorer</b>, vào thư mục <b>Downloads</b>. File vừa tải có tên dài, đuôi <code>.mp4</code>.</li>
-            <li>Bấm chọn file, nhấn <kbd>F2</kbd>, gõ đúng chữ cái của đoạn (<code>A</code>, <code>B</code>…), rồi nhấn <kbd>Enter</kbd>. Nếu Windows hiện cả đuôi file thì giữ nguyên <code>.mp4</code>.</li>
-            <li>Nhấn <kbd>Ctrl</kbd>+<kbd>X</kbd>, mở thư mục <code>C:\booktok-video\books\&lt;tên-sách&gt;\clips\</code> (AI đã tạo sẵn), rồi nhấn <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
-          </ol>
-          <ol class="os-mac">
-            <li>Mở <b>Finder</b>, bấm <b>Downloads</b> ở cột bên trái. File vừa tải có tên dài, đuôi <code>.mp4</code>.</li>
-            <li>Bấm chọn file, nhấn <kbd>Return</kbd>, gõ đúng chữ cái của đoạn (<code>A</code>, <code>B</code>…), rồi nhấn <kbd>Return</kbd>. Nếu macOS hỏi có đổi đuôi file không thì chọn <b>giữ .mp4</b>.</li>
-            <li>Mở thêm một cửa sổ Finder (<kbd>⌘</kbd>+<kbd>N</kbd>), vào <code>~/booktok-video/books/&lt;tên-sách&gt;/clips/</code> (AI đã tạo sẵn), rồi <b>kéo file</b> từ Downloads thả vào đó.</li>
-          </ol>
+        <li><b>Không cần đổi tên hay chuyển file.</b> Cứ để các đoạn đã tải trong thư mục <b>Downloads</b>. Tải xong hết thì quay lại Antigravity, đúng cuộc trò chuyện của cuốn sách đó, và nhắn câu ở <a href="#video-moi">mục 2</a>. AI tự tìm các file, đối chiếu nội dung để biết đoạn nào là A, B, C…, rồi hỏi bạn xác nhận.
+          <div class="callout tip"><b>Cách khác:</b> kéo thả các file video vào khung chat cũng được.</div>
         </li>
       </ol>
 

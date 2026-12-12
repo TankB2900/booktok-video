@@ -55,10 +55,10 @@ After the voice is generated, check the real total. If it is off by more than ~1
 
 ## Step 1 — Research + script, then STOP
 
-1. Pick a short ASCII slug (`books/<slug>/`, e.g. `doi-gio-hu`) and a 2–4 letter code for `public/<code>/` and `src/<code>/` (e.g. `dgh`). Save the cover to `books/<slug>/cover.<ext>`.
+1. Pick a short ASCII slug (`books/<slug>/`, e.g. `doi-gio-hu`) and a 2–4 letter code for `public/<code>/` and `src/<code>/` (e.g. `dgh`). Save the cover to `books/<slug>/cover.<ext>` yourself — the user only drops/pastes it into the chat and never has to find a folder. If you cannot get the attached image as a file, look for the newest image (`.jpg/.jpeg/.png/.webp`) in the user's Downloads and Desktop folders, tell the user its file name and ask them to confirm it is the cover before using it. Never ask the user to copy files into the repo.
 2. Read the cover (publisher, translator, edition) and search the web for facts about **this edition** (publisher, translator, pages, size, cover type) and about the book (year, author, notable facts, adaptations, why people still read it). Use only facts you can source; if sources disagree, use the safer wording ("gần 500 trang"). Never invent sales numbers, awards or quotes.
 3. Write `books/<slug>/kich-ban.md` in Vietnamese: visual style, storyboard table (scene · visuals · voice-over · sound), duration estimate, sources.
-4. **Animation + AI People only — also write `books/<slug>/flow-prompts.md`** (see "Google Flow prompts" below), prepare the reference images in `books/<slug>/flow-images/`, and **create the empty folder `books/<slug>/clips/`** so the user only has to paste the downloads into it.
+4. **Animation + AI People only — also write `books/<slug>/flow-prompts.md`** (see "Google Flow prompts" below), and prepare the reference images in `books/<slug>/flow-images/`. **Also copy those images to the user's Downloads folder** named `<slug>-<letter>.png` (e.g. `doi-gio-hu-D.png`), because Flow's upload dialog opens there easily and the user must never browse into the repo.
 5. **Stop. Show the user the script (and for Animation + AI People the clip list). Build nothing until they approve.**
 
 ### Script rules
@@ -97,9 +97,10 @@ ffmpeg -y -f lavfi -i color=c=0x163C47:s=1080x1920 -i books/<slug>/cover-front.p
 ```
 
 ### Hand-off
-Tell the user (in Vietnamese) to open **HUONG-DAN.html** in Chrome/Edge and follow **section 3 "Tạo đoạn người AI trên Google Flow"**, and to save the downloads as `books/<slug>/clips/A.mp4`, `B.mp4`… Then wait.
+Post the clip list **in the chat itself** as well as in `flow-prompts.md` (the user may copy from either): for each letter, the mode, the image to upload (its name in Downloads, or "không cần ảnh") and the English prompt in its own code block. Then tell the user (in Vietnamese) to follow **section 3 of HUONG-DAN.html**, to **leave the downloaded clips in Downloads — no renaming, no moving** (or drag them into this chat), and to message you when done. Then wait.
 
 ### When the clips arrive
+0. **Collect them yourself.** If `books/<slug>/clips/` already holds `A.mp4`, `B.mp4`… (the older way), use those. Else take the clips attached to the chat if there are any; otherwise list `.mp4` files in the user's Downloads folder modified after `books/<slug>/flow-prompts.md` was written, keeping those that are ~8 s and 720×1280 (`ffprobe`). Extract one middle frame of each and **look at it** to match it to a letter by content (not by download order). Show the user the mapping (file name → letter → what it shows) and ask them to confirm before going on. Then **copy** (don't move) them to `books/<slug>/clips/A.mp4`, `B.mp4`… (create the folder). Missing or extra clips → tell the user which letter is missing. Leave the originals in Downloads; mention they can delete them after the video is done.
 1. `ffprobe` each: expect h264, 720×1280, 24 fps, 8 s.
 2. Make a contact sheet (1 frame/s, `tile`) and **look at it**: deformed faces/hands, garbled cover text, wrong ethnicity/era, anything resembling a real person. Report problems; suggest which clip to regenerate tomorrow rather than using a bad one.
 3. Describe what each clip *actually* shows and adjust the scene mapping / voice-over if needed (tell the user).
