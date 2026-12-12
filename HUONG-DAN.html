@@ -29,6 +29,12 @@
     nav .brand { width: 100%; }
     nav a { background: var(--card); border: 1px solid var(--line); font-size: 14px; }
   }
+  body.mac .os-win, body.win .os-mac { display: none !important; }
+  .os-switch { display: inline-flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 4px; margin-bottom: 14px; }
+  .os-switch button { border: 0; background: none; color: var(--muted); font: 600 14px "Segoe UI", system-ui, sans-serif; padding: 6px 14px; border-radius: 18px; cursor: pointer; }
+  .os-switch button.on { background: var(--accent); color: #fff; }
+  .os-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 650; font-size: 14px;
+    border-radius: 20px; padding: 5px 14px; margin-bottom: 12px; }
   header h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
   header p { color: var(--muted); margin: 0 0 24px; max-width: 700px; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px; }
@@ -103,7 +109,7 @@
 <body>
 <div class="layout">
   <nav>
-    <div class="brand">📚 BookTok video</div>
+    <div class="brand">📚 BookTok video · <span class="os-win">Windows</span><span class="os-mac">macOS</span></div>
     <a href="#loai">Hai loại video</a>
     <a href="#cai-dat">1. Cài đặt lần đầu</a>
     <a href="#video-moi">2. Làm video mới</a>
@@ -115,8 +121,11 @@
 
   <main>
     <header>
+      <div class="os-switch" role="tablist" aria-label="Chọn hệ điều hành">
+        <button data-os="win">🪟 Windows</button><button data-os="mac">🍎 macOS</button>
+      </div>
       <h1>Hướng dẫn làm video TikTok bán sách</h1>
-      <p>Phần nghĩ và dựng video do AI (Antigravity) làm. Bạn chỉ cần gửi ảnh bìa, duyệt kịch bản và xem kết quả. Mọi thứ chạy trên máy bạn và miễn phí.</p>
+      <p>Phần nghĩ và dựng video do AI (Antigravity) làm. Bạn chỉ cần gửi ảnh bìa, duyệt kịch bản và xem kết quả. Mọi thứ chạy trên máy bạn và miễn phí.<br>Trang đang hiện hướng dẫn cho <b class="os-win">Windows 10/11</b><b class="os-mac">macOS</b> (tự nhận theo máy bạn). Dùng máy khác thì bấm nút ở trên để đổi.</p>
     </header>
 
     <section id="loai">
@@ -150,16 +159,14 @@
       <p class="lead">Chỉ làm một lần trên mỗi máy.</p>
       <ol>
         <li>Cài <b>Antigravity</b> của Google và đăng nhập bằng tài khoản Google.</li>
-        <li>Giải nén file zip <code>booktok-video</code> vào chỗ có đường dẫn ngắn, không dấu, ví dụ <code>C:\booktok-video</code>.</li>
+        <li class="os-win">Giải nén file zip: <b>chuột phải</b> vào file <code>booktok-video.zip</code> → <b>Extract All</b> (Giải nén tất cả). Trong ô đường dẫn, xoá hết và gõ <code>C:\</code>, rồi bấm <b>Extract</b>. Kết quả đúng là thư mục <code>C:\booktok-video</code>.
+          <div class="callout warn"><b>Lưu ý:</b> bấm đúp vào file zip chỉ là <b>xem trước</b>, chưa giải nén. Phải dùng Extract All. Nếu giữ nơi giải nén mặc định, bạn sẽ bị lồng 2 lớp <code>booktok-video\booktok-video</code>.</div></li>
+        <li class="os-mac">Giải nén file zip: <b>bấm đúp</b> vào <code>booktok-video.zip</code>, macOS sẽ tạo thư mục <code>booktok-video</code> ngay bên cạnh. Kéo thư mục đó vào <b>thư mục nhà</b> của bạn (trong Finder: menu <b>Go → Home</b>, hoặc <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>H</kbd>). Kết quả đúng là <code>~/booktok-video</code>.</li>
         <li>Trong Antigravity chọn <b>Open Folder</b> và mở thư mục đó.</li>
-        <li>Chọn hệ điều hành, bấm <b>Sao chép</b>, rồi dán vào khung chat của Antigravity và gửi:
-          <div class="seg" style="margin:10px 0 0">
-            <label><input type="radio" name="os" value="Windows" checked><span>Windows</span></label>
-            <label><input type="radio" name="os" value="macOS"><span>macOS</span></label>
-          </div>
+        <li>Bấm <b>Sao chép</b>, rồi dán vào khung chat của Antigravity và gửi:
           <div class="prompt"><pre id="setup-prompt"></pre><button class="copy" data-target="setup-prompt">Sao chép</button></div>
         </li>
-        <li>Antigravity xin phép chạy lệnh thì bấm đồng ý. Cửa sổ quyền quản trị (UAC) hoặc mật khẩu máy tính thì <b>bạn tự bấm hoặc tự nhập</b>. AI không được biết mật khẩu của bạn.</li>
+        <li>Antigravity xin phép chạy lệnh thì bấm đồng ý. <span class="os-win">Cửa sổ quyền quản trị (UAC) hoặc mật khẩu máy tính thì <b>bạn tự bấm hoặc tự nhập</b>.</span><span class="os-mac">Khi cài Homebrew, Terminal sẽ hỏi <b>mật khẩu máy Mac</b> (gõ không hiện ký tự) và có thể mở hộp thoại cài <b>Command Line Tools</b>: <b>bạn tự gõ, tự bấm</b>.</span> AI không được biết mật khẩu của bạn.</li>
         <li>Nếu AI báo vừa cài xong mà "không tìm thấy lệnh", hãy <b>đóng hẳn Antigravity rồi mở lại</b>, sau đó nhắn <code>kiểm tra lại cài đặt</code>.</li>
       </ol>
       <div class="callout tip"><b>Lưu ý:</b> lần render đầu tiên, máy sẽ tự tải thêm khoảng 140 MB.</div>
@@ -259,11 +266,16 @@
         <li><b>Tải về:</b> quay ra trang dự án (lưới các video), <b>chuột phải vào ô video</b>, chọn <b>Tải xuống</b>, chọn <b>720p (Kích thước gốc)</b>.
           <div class="callout tip"><b>Mẹo:</b> đừng tải từ trang xem chi tiết, vì ở đó hay bị lỗi "Không tăng được độ phân giải".</div>
         </li>
-        <li><b>Đổi tên và chuyển file</b> (Windows):
-          <ol>
+        <li><b>Đổi tên và chuyển file:</b>
+          <ol class="os-win">
             <li>Mở <b>File Explorer</b>, vào thư mục <b>Downloads</b>. File vừa tải có tên dài, đuôi <code>.mp4</code>.</li>
             <li>Bấm chọn file, nhấn <kbd>F2</kbd>, gõ đúng chữ cái của đoạn (<code>A</code>, <code>B</code>…), rồi nhấn <kbd>Enter</kbd>. Nếu Windows hiện cả đuôi file thì giữ nguyên <code>.mp4</code>.</li>
             <li>Nhấn <kbd>Ctrl</kbd>+<kbd>X</kbd>, mở thư mục <code>C:\booktok-video\books\&lt;tên-sách&gt;\clips\</code> (AI đã tạo sẵn), rồi nhấn <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          </ol>
+          <ol class="os-mac">
+            <li>Mở <b>Finder</b>, bấm <b>Downloads</b> ở cột bên trái. File vừa tải có tên dài, đuôi <code>.mp4</code>.</li>
+            <li>Bấm chọn file, nhấn <kbd>Return</kbd>, gõ đúng chữ cái của đoạn (<code>A</code>, <code>B</code>…), rồi nhấn <kbd>Return</kbd>. Nếu macOS hỏi có đổi đuôi file không thì chọn <b>giữ .mp4</b>.</li>
+            <li>Mở thêm một cửa sổ Finder (<kbd>⌘</kbd>+<kbd>N</kbd>), vào <code>~/booktok-video/books/&lt;tên-sách&gt;/clips/</code> (AI đã tạo sẵn), rồi <b>kéo file</b> từ Downloads thả vào đó.</li>
           </ol>
         </li>
       </ol>
@@ -314,15 +326,34 @@
         <tr><td>Bị kẹt ở bước nào đó</td><td>Chụp màn hình gửi cho Antigravity và hỏi nên làm gì tiếp.</td></tr>
       </table>
     </section>
-    <footer>Mở file này bằng Chrome hoặc Edge. Nút "Sao chép" sẽ chép sẵn chữ để bạn dán vào khung chat.</footer>
+    <footer>Hướng dẫn cho Windows 10/11 và macOS. Mở file này bằng Chrome<span class="os-win"> hoặc Edge</span>. Nút "Sao chép" sẽ chép sẵn chữ để bạn dán vào khung chat.</footer>
   </main>
 </div>
 
 <script>
   const $ = (s) => document.querySelector(s);
 
+  // ---- Windows / macOS ----
+  const codeEls = [...document.querySelectorAll('code')].filter((c) => c.textContent.includes('\\'));
+  codeEls.forEach((c) => (c.dataset.win = c.textContent));
+  const toMac = (t) => t.replace('C:\\booktok-video', '~/booktok-video').replace(/^C:\\$/, '~').replace(/\\/g, '/');
+  const store = { get() { try { return localStorage.getItem('booktok-os'); } catch (e) { return null; } },
+                  set(v) { try { localStorage.setItem('booktok-os', v); } catch (e) {} } };
+  let OS = store.get() || (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win');
+  function applyOS() {
+    document.body.classList.toggle('mac', OS === 'mac');
+    document.body.classList.toggle('win', OS === 'win');
+    document.querySelectorAll('.os-switch button').forEach((b) => b.classList.toggle('on', b.dataset.os === OS));
+    codeEls.forEach((c) => (c.textContent = OS === 'mac' ? toMac(c.dataset.win) : c.dataset.win));
+    document.title = 'Hướng dẫn làm video TikTok bán sách (' + (OS === 'mac' ? 'macOS' : 'Windows') + ')';
+    setupPrompt();
+  }
+  document.querySelectorAll('.os-switch button').forEach((b) => b.addEventListener('click', () => {
+    OS = b.dataset.os; store.set(OS); applyOS();
+  }));
+
   function setupPrompt() {
-    const os = document.querySelector('input[name="os"]:checked').value;
+    const os = OS === 'mac' ? 'macOS' : 'Windows';
     $('#setup-prompt').textContent =
 `My computer runs ${os}. Read AGENTS.md, then install everything this project needs that is missing (Node.js LTS, ffmpeg, Python 3, edge-tts) and run npm install. Then test the setup: generate one test voice line with edge-tts and render a 3-second test clip (frames 0-89 of the DoiGioHu composition, e.g. npx remotion render src/index.ts DoiGioHu out/test.mp4 --frames=0-89). Tell me in Vietnamese what you installed and whether the test worked.`;
   }
@@ -343,10 +374,9 @@ Notes: ${notes}
 The cover image is attached. Reply in Vietnamese.`;
   }
 
-  document.querySelectorAll('input[name="os"]').forEach((el) => el.addEventListener('change', setupPrompt));
   ['#b-book', '#b-dur', '#b-voice', '#b-notes'].forEach((s) => $(s).addEventListener('input', videoPrompt));
   document.querySelectorAll('input[name="b-type"]').forEach((el) => el.addEventListener('change', videoPrompt));
-  setupPrompt();
+  applyOS();
   videoPrompt();
 
   async function copyText(text) {

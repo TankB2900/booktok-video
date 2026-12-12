@@ -19,6 +19,10 @@ The project was built on macOS but runs on Windows. Adapt the commands in this f
 - `scripts/make_sfx.sh` is zsh-only; it only regenerates the Notre-Dame sounds, which already exist in `public/sfx/`.
 - Use only fonts loaded through `@remotion/google-fonts` for new videos (system fonts differ between Mac and Windows).
 
+### macOS
+- Install with Homebrew: `brew install node ffmpeg python pipx`, then `pipx install edge-tts` (Homebrew's Python refuses plain `pip install` — PEP 668). If Homebrew is missing, install it from brew.sh; it asks for the Mac password and may open the Command Line Tools installer — the user does those steps themselves, never type a password for them.
+- Use `python3`. The commands in this file are written for macOS/Linux shells.
+
 ---
 
 ## Step 0 — Collect inputs, ask for what is missing (then wait)
