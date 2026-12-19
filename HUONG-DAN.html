@@ -125,7 +125,7 @@
         <button data-os="win">🪟 Windows</button><button data-os="mac">🍎 macOS</button>
       </div>
       <h1>Hướng dẫn làm video TikTok bán sách</h1>
-      <p>Phần nghĩ và dựng video do AI (Antigravity) làm. Bạn chỉ cần gửi ảnh bìa, duyệt kịch bản và xem kết quả. Mọi thứ chạy trên máy bạn và miễn phí.<br>Trang đang hiện hướng dẫn cho <b class="os-win">Windows 10/11</b><b class="os-mac">macOS</b> (tự nhận theo máy bạn). Dùng máy khác thì bấm nút ở trên để đổi.</p>
+      <p>Phần nghĩ và dựng video do AI (Antigravity) làm. Bạn chỉ cần gửi ảnh bìa, duyệt kịch bản, tạo giọng đọc bằng VieNeu-TTS và xem kết quả. Mọi thứ chạy trên máy bạn và miễn phí.<br>Trang đang hiện hướng dẫn cho <b class="os-win">Windows 10/11</b><b class="os-mac">macOS</b> (tự nhận theo máy bạn). Dùng máy khác thì bấm nút ở trên để đổi.</p>
     </header>
 
     <section id="loai">
@@ -135,8 +135,8 @@
           <span class="tag">Animation</span>
           <h3>Hoạt hình</h3>
           <dl>
-            <dt>Gồm</dt><dd>Bìa sách 3D, chữ, hiệu ứng, giọng đọc, nhạc</dd>
-            <dt>Bạn làm</dt><dd>Gửi ảnh bìa, duyệt kịch bản</dd>
+            <dt>Gồm</dt><dd>Bìa sách 3D, chữ, hiệu ứng, tiếng động, giọng đọc của bạn (không có nhạc)</dd>
+            <dt>Bạn làm</dt><dd>Gửi ảnh bìa, duyệt kịch bản, tạo giọng đọc</dd>
             <dt>Mỗi ngày</dt><dd>Bao nhiêu video cũng được</dd>
             <dt>Mẫu</dt><dd><code>out\can-duyen-tien-dinh-tiktok.mp4</code></dd>
           </dl>
@@ -176,7 +176,7 @@
       <h2><span class="num">2</span>Làm một video mới</h2>
       <div class="steps-mini">
         <span class="you">Bạn: gửi ảnh bìa + prompt</span><span>AI: kịch bản</span><span class="you">Bạn: duyệt</span>
-        <span class="you">(AI People: tạo đoạn trên Flow)</span><span>AI: dựng video</span><span class="you">Bạn: xem, nghe, góp ý</span>
+        <span class="you">Bạn: tạo giọng đọc</span><span class="you">(AI People: tạo đoạn trên Flow)</span><span>AI: dựng video</span><span class="you">Bạn: xem, nghe, góp ý</span>
       </div>
       <ol>
         <li>Trong Antigravity, mở <b>cuộc trò chuyện mới</b>. Mỗi cuốn sách một cuộc trò chuyện để AI không bị rối và đỡ tốn lượt dùng.</li>
@@ -203,13 +203,9 @@
             <option>15s</option><option>30s</option><option>45s</option><option>60s</option>
           </select>
         </div>
-        <div>
-          <label for="b-voice">Giọng đọc</label>
-          <select id="b-voice">
-            <option value="">AI hỏi lại</option>
-            <option value="Hoài My">Hoài My (nữ)</option>
-            <option value="Nam Minh">Nam Minh (nam, trầm)</option>
-          </select>
+        <div class="full">
+          <label for="b-info">Thông tin sách (không bắt buộc)</label>
+          <textarea id="b-info" placeholder="Dán thông tin sách vào đây: nhà xuất bản, dịch giả, số trang, giới thiệu nội dung… Có thì AI dùng luôn, để trống thì AI tự tìm trên mạng."></textarea>
         </div>
         <div class="full">
           <label for="b-notes">Ghi chú (không bắt buộc, viết tiếng Việt được)</label>
@@ -219,13 +215,17 @@
       <div class="prompt"><pre id="video-prompt"></pre><button class="copy" data-target="video-prompt">Sao chép</button></div>
 
       <ol start="4">
-        <li>AI tìm thông tin sách rồi gửi <b>kịch bản</b> cho bạn duyệt. Muốn sửa thì cứ nói, ví dụ "bỏ câu số 3", "ngắn lại còn 30 giây".</li>
+        <li>AI dùng thông tin sách bạn gửi (không gửi thì AI tự tìm trên mạng), rồi gửi <b>kịch bản</b> cho bạn duyệt. Muốn sửa thì cứ nói, ví dụ "bỏ câu số 3", "ngắn lại còn 30 giây".</li>
+        <li><b>Tạo giọng đọc:</b> duyệt xong, AI gửi <b>lời đọc</b> trong một ô để bạn chép (cũng lưu ở <code>books\&lt;tên-sách&gt;\loi-doc.txt</code>). Dán nguyên văn vào <b>VieNeu-TTS</b>, chọn giọng bạn thích rồi xuất file <code>.wav</code> hoặc <code>.mp3</code>. <b>Một file cho cả bài là đủ</b>, AI tự cắt theo từng câu. Kéo file vào khung chat, hoặc để trong <b>Downloads</b> rồi nhắn:
+          <div class="prompt"><pre id="done-voice">Đã tạo xong giọng đọc, file để trong Downloads.</pre><button class="copy" data-target="done-voice">Sao chép</button></div>
+          <div class="callout tip"><b>Lưu ý:</b> AI không nghe được âm thanh. Nếu bạn đổi chữ nào khi tạo giọng đọc thì báo cho AI, để phụ đề khớp với lời đọc.</div>
+        </li>
         <li><b>Chỉ với Animation + AI People:</b> AI gửi danh sách các đoạn cần tạo <b>ngay trong khung chat</b> (và lưu vào file <code>books\&lt;tên-sách&gt;\flow-prompts.md</code>) và chép sẵn ảnh cần tải lên vào thư mục <b>Downloads</b>. Làm theo <a href="#flow">mục 3</a>. Tải xong thì <b>cứ để nguyên trong Downloads</b>, không cần đổi tên hay chuyển đi đâu, rồi nhắn AI:
           <div class="prompt"><pre id="done-clips">Đã tải xong các đoạn Flow, vẫn để trong Downloads.</pre><button class="copy" data-target="done-clips">Sao chép</button></div>
           AI sẽ tự tìm, nhận ra đoạn nào là A, B, C… và hỏi bạn xác nhận trước khi dùng.
         </li>
         <li>AI dựng video trong khoảng 5–15 phút. Thành phẩm nằm trong thư mục <code>out\</code>, tên dạng <code>&lt;tên-sách&gt;-tiktok.mp4</code>.</li>
-        <li><b>Xem và nghe thật kỹ</b>, vì AI không nghe được âm thanh. Kiểm tra cách đọc tên riêng, tiếng nước ngoài, nhạc. Chỗ nào chưa ưng thì nói để AI sửa.</li>
+        <li><b>Xem và nghe thật kỹ</b>, vì AI không nghe được âm thanh. Kiểm tra câu đọc có bị cụt đầu hay cụt đuôi không, phụ đề có khớp lời đọc không, tiếng động có hợp không. Chỗ nào chưa ưng thì nói để AI sửa.</li>
       </ol>
     </section>
 
@@ -288,9 +288,9 @@
     <section id="dang">
       <h2><span class="num">4</span>Đăng lên TikTok</h2>
       <ul>
-        <li><b>Nhạc:</b> video đã có nhạc nền tự tạo, không vướng bản quyền. Nếu muốn đổi nhạc, chỉ chọn trong <b>Thư viện nhạc thương mại</b> của TikTok. Nhạc thịnh hành dễ làm tài khoản bán hàng bị tắt tiếng.</li>
+        <li><b>Nhạc:</b> video <b>không có nhạc</b>, chỉ có giọng đọc và tiếng động. Bạn tự thêm nhạc khi đăng và để nhạc nhỏ hơn giọng đọc. Nên chọn trong <b>Thư viện nhạc thương mại</b> của TikTok. Nhạc thịnh hành dễ làm tài khoản bán hàng bị tắt tiếng.</li>
         <li><b>Video Animation + AI People:</b> bật nhãn <b>"Nội dung do AI tạo"</b> khi đăng.</li>
-        <li>Gắn sản phẩm vào <b>giỏ hàng</b>, vì cuối video có mũi tên chỉ vào góc trái.</li>
+        <li>Gắn sản phẩm vào <b>giỏ hàng</b>, nếu bạn muốn bán qua TikTok Shop. Video <b>không có</b> nút hay lời mời mua hàng, chỉ kết bằng hình cuốn sách và một câu gợi mở.</li>
         <li>Video không ghi giá và không nhắc tên nhà sách nào, nên dùng lại được lâu dài kể cả khi giá thay đổi.</li>
       </ul>
     </section>
@@ -310,9 +310,9 @@
       <h2><span class="num">6</span>Gặp lỗi thì sao?</h2>
       <table>
         <tr><th style="width:38%">Hiện tượng</th><th>Cách xử lý</th></tr>
-        <tr><td>AI báo lỗi tạo giọng đọc (edge-tts)</td><td>Dịch vụ giọng đọc của Microsoft thỉnh thoảng bị ngắt. Chờ 1–2 phút rồi nhắn <code>chạy lại phần giọng đọc</code>.</td></tr>
+        <tr><td>AI báo không cắt được giọng đọc, hoặc câu bị cắt sai chỗ</td><td>Giọng đọc nghỉ quá ngắn giữa các câu. Xuất lại bằng VieNeu-TTS, <b>mỗi cảnh hoặc mỗi câu một file</b>, rồi gửi AI theo đúng thứ tự.</td></tr>
         <tr><td>Video dài hoặc ngắn hơn ý muốn</td><td>Nhắn <code>chỉnh video còn khoảng 30 giây</code>.</td></tr>
-        <tr><td>Đọc sai tên riêng</td><td>Chỉ rõ chữ bị đọc sai và cách đọc đúng, AI sẽ sửa phiên âm.</td></tr>
+        <tr><td>Đọc sai tên riêng</td><td>Báo AI chữ bị đọc sai, AI sẽ gợi ý cách viết phiên âm. Bạn tạo lại giọng đọc bằng VieNeu-TTS rồi gửi lại file.</td></tr>
         <tr><td>Có tiếng rè, tiếng xì</td><td>Bảo AI bỏ âm thanh đó. Quy tắc trong dự án đã cấm tiếng nhiễu nền.</td></tr>
         <tr><td>Antigravity hết lượt dùng trong ngày</td><td>Chờ hôm sau làm tiếp. Mọi thứ đã làm vẫn được lưu trong thư mục.</td></tr>
         <tr><td>Bị kẹt ở bước nào đó</td><td>Chụp màn hình gửi cho Antigravity và hỏi nên làm gì tiếp.</td></tr>
@@ -347,12 +347,13 @@
   function setupPrompt() {
     const os = OS === 'mac' ? 'macOS' : 'Windows';
     $('#setup-prompt').textContent =
-`My computer runs ${os}. Read AGENTS.md, then install everything this project needs that is missing (Node.js LTS, ffmpeg, Python 3, edge-tts) and run npm install. Then test the setup: generate one test voice line with edge-tts and render a 3-second test clip (frames 0-89 of the DoiGioHu composition, e.g. npx remotion render src/index.ts DoiGioHu out/test.mp4 --frames=0-89). Tell me in Vietnamese what you installed and whether the test worked.`;
+`My computer runs ${os}. Read AGENTS.md, then install everything this project needs that is missing (Node.js LTS, ffmpeg, Python 3) and run npm install. Then test the setup: render a 3-second test clip (frames 0-89 of the DoiGioHu composition, e.g. npx remotion render src/index.ts DoiGioHu out/test.mp4 --frames=0-89). Tell me in Vietnamese what you installed and whether the test worked.`;
   }
 
   function videoPrompt() {
     const book = $('#b-book').value.trim() || '<tên sách, tác giả>';
     const type = document.querySelector('input[name="b-type"]:checked').value;
+    const info = $('#b-info').value.trim();
     const notes = $('#b-notes').value.trim().replace(/\s*\n\s*/g, ' ');
     $('#video-prompt').textContent =
 `Read AGENTS.md in this repo and follow it exactly.
@@ -360,13 +361,13 @@
 Book: ${book}
 Video type: ${type}
 Duration: ${$('#b-dur').value}
-Voice: ${$('#b-voice').value}
 Notes: ${notes}
+Book information: ${info ? '(provided, use it directly, do not search the web)\n"""\n' + info + '\n"""' : '(none here; search the web unless I attached it separately)'}
 
 The cover image is attached. Reply in Vietnamese.`;
   }
 
-  ['#b-book', '#b-dur', '#b-voice', '#b-notes'].forEach((s) => $(s).addEventListener('input', videoPrompt));
+  ['#b-book', '#b-dur', '#b-info', '#b-notes'].forEach((s) => $(s).addEventListener('input', videoPrompt));
   document.querySelectorAll('input[name="b-type"]').forEach((el) => el.addEventListener('change', videoPrompt));
   applyOS();
   videoPrompt();
